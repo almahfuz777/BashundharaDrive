@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #152433;
+  color: white;
+  font:
+    600 14px Arial,
+    sans-serif;
+  --lime: #ccff4a;
+  --pad: clamp(16px, 3vw, 50px);
+  --panel: #101e29df;
+}
+#view,
+main,
+#loading {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+main {
+  pointer-events: none;
+  background: linear-gradient(
+    #07162350,
+    transparent 21%,
+    transparent 65%,
+    #05121e66
+  );
+}
+header,
+label,
+section,
+aside,
+footer,
+a,
+output {
+  position: absolute;
+}
+header {
+  top: var(--pad);
+  left: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  text-shadow: 0 2px 12px #09233966;
+}
+.brand {
+  font: bold italic clamp(19px, 2vw, 32px) Arial;
+  letter-spacing: -1.4px;
+  display: flex;
+  align-items: center;
+  -webkit-text-stroke: 0.5px;
+}
+.brand span,
+em {
+  color: var(--lime);
+}
+i {
+  background: var(--lime);
+  width: 8px;
+  height: 1em;
+  display: inline-block;
+  transform: skew(-24deg);
+  margin: 0 17px 0 5px;
+  box-shadow: 10px 0 var(--lime);
+}
+.location {
+  border-left: 1px solid #ffffff80;
+  padding-left: 21px;
+  display: grid;
+  gap: 4px;
+}
+#area {
+  font-size: 17px;
+}
+small {
+  font-weight: 500;
+  font-size: 13px;
+}
+label,
+footer,
+section,
+output {
+  background: var(--panel);
+  border: 1px solid #ffffff36;
+  box-shadow: 0 6px 20px #0a192629;
+}
+label {
+  top: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
+  border-radius: 9px;
+  letter-spacing: 1.6px;
+  font-size: 10px;
+  pointer-events: auto;
+}
+select {
+  background: #142430;
+  color: var(--lime);
+  padding: 11px 4px;
+  margin: 0 9px;
+  border: 0;
+  cursor: pointer;
+  font-weight: bold;
+}
+section {
+  left: var(--pad);
+  bottom: var(--pad);
+  width: clamp(140px, 16vw, 220px);
+  border-radius: 50%;
+  border: 4px solid #ffffffbd;
+  aspect-ratio: 1;
+}
+#map {
+  border-radius: 50%;
+  width: 100%;
+  display: block;
+}
+strong {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #162934;
+  border-radius: 6px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+footer,
+output {
+  bottom: var(--pad);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 17px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+kbd {
+  display: inline-block;
+  color: white;
+  font: 600 12px Arial;
+  border: 1px solid #ffffff66;
+  background: #ffffff18;
+  padding: 4px 6px;
+  border-radius: 4px;
+  margin-right: 3px;
+}
+kbd:nth-child(n + 5) {
+  margin-left: 14px;
+}
+aside {
+  bottom: calc(var(--pad) + 24px);
+  right: var(--pad);
+  text-align: right;
+  filter: drop-shadow(0 3px 8px #0d1c2b88);
+  font-style: italic;
+}
+aside b {
+  font-size: clamp(60px, 7vw, 108px);
+  letter-spacing: -5px;
+  line-height: 1;
+  -webkit-text-stroke: 2px;
+}
+aside span {
+  letter-spacing: 1px;
+  margin-left: 12px;
+}
+em {
+  border: 2px solid;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 20px;
+  margin-right: 15px;
+  vertical-align: 14px;
+}
+.bar {
+  margin-top: 10px;
+  width: clamp(175px, 18vw, 260px);
+  background: #ffffff55;
+  transform: skew(-22deg);
+  mask: repeating-linear-gradient(90deg, #000 0 3%, transparent 3% 4%);
+}
+#meter {
+  background: var(--lime);
+  height: 10px;
+  transform-origin: left;
+}
+a {
+  bottom: 16px;
+  right: var(--pad);
+  color: white;
+  font: 12px Arial;
+  pointer-events: auto;
+  text-shadow: 0 1px 3px black;
+}
+output {
+  top: 22%;
+  bottom: auto;
+  color: var(--lime);
+}
+#loading {
+  background: radial-gradient(ellipse at top, #243e4e, #0e1821);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+}
+#loading .brand {
+  font-size: 42px;
+}
+progress {
+  width: 275px;
+  accent-color: var(--lime);
+}
+p {
+  margin: 0;
+  max-width: 80vw;
+}
+@media (max-width: 900px) {
+  footer {
+    display: none;
+  }
+  header {
+    display: grid;
+    gap: 10px;
+  }
+  .location {
+    border: 0;
+    padding: 0;
+  }
+  label {
+    font-size: 0;
+    padding: 0;
+  }
+  aside {
+    transform: scale(0.8);
+    transform-origin: right bottom;
+  }
+}
