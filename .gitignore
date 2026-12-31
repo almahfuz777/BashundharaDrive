@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.cache/
+*.log
+*.png
+public/maps/
+public/map.json
+
+# Local notes, planning files and editor state
+*.[mM][dD]
+*.markdown
+*.mdx
+plans/
+.plan/
+*.plan
+.env
+.env.*
+*.local
+.vscode/
+.idea/
+.codex/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/

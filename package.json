@@ -1,0 +1,29 @@
+{
+  "name": "openworld",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node prepare.mjs && node tests.mjs",
+    "dev": "node prepare.mjs && vite --host 127.0.0.1 --port 31980",
+    "build": "node prepare.mjs && tsc && vite build",
+    "map": "node prepare.mjs --refresh",
+    "preview": "vite preview --host 127.0.0.1 --port 31981",
+    "browser": "npm run build && node browser.mjs",
+    "profile": "npm run build && node profile.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "earcut": "^3.3.0",
+    "polygon-clipping": "^0.15.7",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
