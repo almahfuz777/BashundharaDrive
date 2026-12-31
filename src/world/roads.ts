@@ -1,3 +1,4 @@
+import { layer, flatSurface } from "../rendering/layers";
 import * as T from "three";
 import type { City, Point, Road } from "./types";
 export function streets(city: City) {
@@ -9,18 +10,25 @@ export function streets(city: City) {
     if (!cells.has(key)) cells.set(key, []);
     cells.get(key)!.push(road);
   }
-  const material = new T.MeshLambertMaterial({ vertexColors: true });
-  for (const roads of cells.values()) group.add(batch(roads, material));
+  const material = new T.MeshLambertMaterial({
+    vertexColors: true,
+    ...flatSurface,
+  });
+  for (const roads of cells.values()) group.add(...batch(roads, material));
   return group;
 }
 function batch(roads: Road[], material: T.Material) {
-  const pos: number[] = [],
-    colors: number[] = [];
+  const batches = [layer.sidewalk, layer.road, layer.marking].map((order) => ({
+    order,
+    pos: [] as number[],
+    colors: [] as number[],
+  }));
   const asphalt = new T.Color("#424954"),
     walk = new T.Color("#c6bbaa"),
     white = new T.Color("#f9f2d8"),
     yellow = new T.Color("#edbf66");
   function tri(y: number, c: T.Color, a: Point, b: Point, d: Point) {
+    const { pos, colors } = batches[c === walk ? 0 : c === asphalt ? 1 : 2];
     for (const [x, z] of [a, b, d]) {
       pos.push(x, y, z);
       colors.push(c.r, c.g, c.b);
@@ -86,13 +94,18 @@ function batch(roads: Road[], material: T.Material) {
       });
     }
   }
-  const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-  geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  const normals = new Float32Array(pos.length);
-  for (let i = 1; i < pos.length; i += 3) normals[i] = 1;
-  geo.setAttribute("normal", new T.BufferAttribute(normals, 3));
-  const mesh = new T.Mesh(geo, material);
-  mesh.receiveShadow = true;
-  return mesh;
+  return batches
+    .filter((b) => b.pos.length)
+    .map(({ order, pos, colors }) => {
+      const geo = new T.BufferGeometry();
+      geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+      geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+      const normals = new Float32Array(pos.length);
+      for (let i = 1; i < pos.length; i += 3) normals[i] = 1;
+      geo.setAttribute("normal", new T.BufferAttribute(normals, 3));
+      const mesh = new T.Mesh(geo, material);
+      mesh.receiveShadow = true;
+      mesh.renderOrder = order;
+      return mesh;
+    });
 }

@@ -1,3 +1,4 @@
+import { layer, flatSurface } from "../rendering/layers";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import earcut from "earcut";
@@ -29,6 +30,7 @@ function facade() {
   g.fillRect(62, 27, 4, 65);
   g.fillRect(17, 93, 94, 5);
   const texture = new T.CanvasTexture(canvas);
+  texture.anisotropy = 4;
   texture.colorSpace = T.SRGBColorSpace;
   texture.wrapS = texture.wrapT = T.RepeatWrapping;
   return texture;
@@ -41,6 +43,11 @@ const walls = new T.MeshLambertMaterial({
 const ground = new T.MeshLambertMaterial({
   vertexColors: true,
   side: T.DoubleSide,
+});
+const terrain = new T.MeshLambertMaterial({
+  vertexColors: true,
+  side: T.DoubleSide,
+  ...flatSurface,
 });
 class Batch {
   pos: number[] = [];
@@ -68,7 +75,9 @@ class Batch {
 export function buildTile(data: Tile, world: R.World) {
   const group = new T.Group(),
     side = new Batch(),
-    flat = new Batch();
+    roofs = new Batch(),
+    green = new Batch(),
+    water = new Batch();
   const colliders: R.Collider[] = [];
   for (const { rings, type, height, seed } of data.areas) {
     const house = type === "house",
@@ -91,6 +100,7 @@ export function buildTile(data: Tile, world: R.World) {
       const [x, z] = xy[id];
       vertices.push(x, y, z);
     }
+    const flat = house ? roofs : type === "water" ? water : green;
     for (const id of indices) {
       const [x, z] = xy[id];
       flat.add(x, h, z, roof);
@@ -138,7 +148,17 @@ export function buildTile(data: Tile, world: R.World) {
         ),
       );
   }
-  if (flat.pos.length) group.add(flat.mesh(ground));
+  if (roofs.pos.length) group.add(roofs.mesh(ground));
+  for (const [batch, order] of [
+    [green, layer.green],
+    [water, layer.water],
+  ] as const) {
+    if (!batch.pos.length) continue;
+    const mesh = batch.mesh(terrain);
+    mesh.renderOrder = order;
+    mesh.castShadow = false;
+    group.add(mesh);
+  }
   if (side.pos.length) group.add(side.mesh(walls));
   if (data.trees.length) group.add(vegetation(data.trees));
   return {

@@ -1,3 +1,4 @@
+import { layer, flatSurface } from "./layers";
 import * as T from "three";
 import type { City } from "../world/types";
 import { streets } from "../world/roads";
@@ -7,9 +8,10 @@ export function createScene(
   canvas: HTMLCanvasElement,
   quality: HTMLSelectElement,
 ) {
+  const touch = matchMedia("(any-pointer: coarse)").matches;
   const renderer = new T.WebGLRenderer({
     canvas: canvas,
-    antialias: false,
+    antialias: touch,
     powerPreference: "high-performance",
   });
   const gl = renderer.getContext(),
@@ -18,7 +20,7 @@ export function createScene(
     info &&
     /Intel|SwiftShader/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(62, 1, 0.15, 650);
+    camera = new T.PerspectiveCamera(62, 1, 0.45, 650);
   const sunOffset = new T.Vector3(-54, 84, -38);
   const sun = new T.DirectionalLight(0xffedd1, 2.25);
   sun.castShadow = true;
@@ -37,7 +39,7 @@ export function createScene(
     new T.SphereGeometry(550, 32, 24),
     new T.ShaderMaterial({
       side: T.BackSide,
-      depthWrite: false,
+      ...flatSurface,
       vertexShader:
         "varying float h; void main(){h=position.y/550.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
       fragmentShader:
@@ -48,13 +50,14 @@ export function createScene(
     new T.PlaneGeometry(50000, 50000),
     new T.MeshLambertMaterial({ color: "#98b77a" }),
   );
+  sky.renderOrder = layer.sky;
+  floor.renderOrder = layer.ground;
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(sky, floor, streets(city));
   addRoadsideTrees(scene, city);
   let range = 300;
   function configure() {
-    const touch = matchMedia("(any-pointer: coarse)").matches;
     const mode =
       quality.value === "Auto"
         ? touch || integrated || navigator.hardwareConcurrency < 6
@@ -67,10 +70,18 @@ export function createScene(
     camera.far = range + 15;
     sky.scale.setScalar(range / 550);
     scene.fog = new T.Fog(0xe7eff1, range * 0.12, range - 25);
-    renderer.setPixelRatio(
-      Math.min(devicePixelRatio, high ? 1.5 : low && !touch ? 0.72 : 1),
+    const pixelRatio = Math.min(
+      devicePixelRatio,
+      high ? 1.5 : low && !touch ? 0.72 : 1,
     );
-    renderer.setSize(innerWidth, innerHeight, false);
+    // Mobile browsers fire redundant resize events as the URL bar moves.
+    if (
+      canvas.width !== Math.floor(innerWidth * pixelRatio) ||
+      canvas.height !== Math.floor(innerHeight * pixelRatio) ||
+      pixelRatio !== renderer.getPixelRatio()
+    ) {
+      renderer.setDrawingBufferSize(innerWidth, innerHeight, pixelRatio);
+    }
     renderer.shadowMap.enabled = !low;
     renderer.shadowMap.type = T.PCFShadowMap;
     const resolution = high ? 2048 : 1024;
