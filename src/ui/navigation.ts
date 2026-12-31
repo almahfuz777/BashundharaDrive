@@ -1,3 +1,4 @@
+import { mapLabels, placePicker } from "./map-labels";
 import { mapViewport } from "./map-viewport";
 import "./navigation.css";
 import type { City, Point } from "../world/types";
@@ -52,7 +53,12 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     distance.textContent = target ? text : "";
     remove.disabled = !target;
   }
-  const getView = mapViewport(canvas, paint, place);
+  const viewport = mapViewport(canvas, paint, place);
+  const drawLabels = mapLabels(city);
+  const picker = placePicker(city.places, (p) => {
+    target = p.p;
+    viewport.focus((p.p[0] - left) / width, (p.p[1] - top) / height);
+  });
   function paint() {
     if (!dialog.open) return;
     const box = canvas.getBoundingClientRect();
@@ -60,7 +66,7 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     canvas.width = Math.round(box.width * ratio);
     canvas.height = Math.round(box.height * ratio);
     ctx.scale(ratio, ratio);
-    const { u, v, zoom } = getView();
+    const { u, v, zoom } = viewport.read();
     const project = ([x, z]: Point): Point => [
       ((x - left) / width - u) * box.width * zoom,
       ((z - top) / height - v) * box.height * zoom,
@@ -76,19 +82,7 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
       box.width,
       box.height,
     );
-    ctx.font = "bold 12px Arial";
-    ctx.textAlign = "center";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = "#142833";
-    ctx.lineWidth = 4;
-    ctx.fillStyle = "white";
-    for (const block of city.blocks) {
-      const [x, y] = project(block.p);
-      const label =
-        box.width * zoom < 850 ? block.name.replace("Block ", "") : block.name;
-      ctx.strokeText(label, x, y);
-      ctx.fillText(label, x, y);
-    }
+    drawLabels(ctx, project, box.width, box.height, zoom, car, target);
     const [x, y] = project(car);
     if (target) {
       const [u, v] = project(target);
@@ -115,6 +109,7 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     paint();
   }
   function clear() {
+    picker.value = "";
     target = undefined;
     paint();
   }
@@ -141,12 +136,14 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
       status.textContent = "Choose a point inside the driving area";
       return;
     }
+    picker.value = "";
     target = [x, z];
     paint();
   }
   window.addEventListener("resize", paint);
   window.addEventListener("keydown", (e) => {
     if (
+      e.target !== picker &&
       e.code === "KeyM" &&
       !e.repeat &&
       !e.ctrlKey &&

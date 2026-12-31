@@ -10,6 +10,8 @@ export async function checkNavigation(page) {
   await page.waitForTimeout(350);
   await page.keyboard.up("w");
   assert.equal(await position(), origin);
+  assert.equal(await page.inputValue("#places"), "");
+  assert.equal(await page.innerText("#fitMap"), "1×");
   await map.click({ position: { x: 120, y: 100 } });
   const initial = await page.locator("#destination").innerText();
   await map.click();
@@ -46,6 +48,12 @@ export async function checkNavigation(page) {
   await page.mouse.click(3, 3);
   await map.waitFor({ state: "hidden" });
   await page.keyboard.press("m");
+  await page.selectOption("#places", { label: "North South University" });
+  assert.equal(await fit.innerText(), "4×");
+  assert.equal(await page.isEnabled("#remove"), true);
+  await page.screenshot({ path: ".cache/institution.png" });
+  await page.click("#remove");
+  assert.equal(await page.inputValue("#places"), "");
   await page.keyboard.press("Escape");
   await map.waitFor({ state: "hidden" });
   console.log("Passed full map, pause and waypoint checks");

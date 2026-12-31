@@ -241,8 +241,5 @@
       position: static;
       width: 80px;
     }
-    .mapRow small {
-      display: none;
-    }
   }
 }

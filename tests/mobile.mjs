@@ -81,6 +81,9 @@ export async function checkMobile(browser, url) {
   await page.screenshot({ path: ".cache/landscape.png", scale: "css" });
   await page.tap("#openMap");
   await page.tap("#remove");
+  await page.selectOption("#places", { label: "Bashundhara Kings Arena" });
+  assert.equal(await page.innerText("#fitMap"), "4×");
+  await page.tap("#remove");
   await page.tap("#closeMap");
   assert.equal(await page.locator("#distance").isVisible(), false);
   for (const [width, height] of [
@@ -92,7 +95,7 @@ export async function checkMobile(browser, url) {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(150);
     const blocked = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("main button,select"))
+      Array.from(document.querySelectorAll("main button,main select"))
         .filter((el) => {
           const r = el.getBoundingClientRect();
           return (

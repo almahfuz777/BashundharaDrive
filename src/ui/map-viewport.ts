@@ -105,5 +105,10 @@ export function mapViewport(
     )
       dialog.close();
   });
-  return () => ({ u, v, zoom });
+  return {
+    read: () => ({ u, v, zoom }),
+    focus(x: number, y: number) {
+      transform(4, [(x - u) * zoom, (y - v) * zoom], center);
+    },
+  };
 }

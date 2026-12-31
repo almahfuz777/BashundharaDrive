@@ -63,9 +63,24 @@ dialog::backdrop {
   margin: 0;
   font-size: clamp(16px, 2vw, 24px);
 }
-.mapRow small {
-  color: var(--lime);
-  margin-right: auto;
+#places {
+  min-width: 0;
+  flex: 1;
+  max-width: 320px;
+  font-size: 14px;
+  border: 1px solid #ffffff42;
+  margin: 0 auto 0 0;
+  border-radius: 8px;
+  padding: 10px 4px;
+  height: 44px;
+}
+@media (max-width: 760px), (max-height: 520px) {
+  #mapTitle {
+    display: none;
+  }
+  #places {
+    font-size: 12px;
+  }
 }
 #overview {
   touch-action: none;
@@ -101,9 +116,7 @@ dialog a {
     gap: 6px;
     font-size: 12px;
   }
-  .mapRow small {
-    display: none;
-  }
+
   dialog {
     padding: 10px;
   }
@@ -127,10 +140,6 @@ dialog a {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 420px) {
-  .mapRow h2 {
-    font-size: 13px;
-    max-width: 95px;
-  }
   .zoom button {
     width: 38px;
   }

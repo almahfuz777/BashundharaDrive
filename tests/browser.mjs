@@ -95,7 +95,7 @@ try {
   await page.keyboard.up("s");
   await page.keyboard.press("r");
   for (const mode of ["High", "Low", "Medium", "Auto"]) {
-    await page.selectOption("select", mode);
+    await page.selectOption("main select", mode);
     await page.waitForTimeout(250);
   }
   assert.deepEqual(errors, []);

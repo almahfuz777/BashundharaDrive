@@ -16,6 +16,16 @@ export function hud(city: City) {
   g.scale(scale, scale);
   g.translate(-city.left, -city.top);
   g.lineJoin = g.lineCap = "round";
+  for (const { type, rings } of city.surfaces) {
+    g.beginPath();
+    for (const ring of rings) {
+      g.moveTo(...ring[0]);
+      for (const [x, z] of ring) g.lineTo(x, z);
+      g.closePath();
+    }
+    g.fillStyle = type === "water" ? "#206082" : "#2e694d";
+    g.fill("evenodd");
+  }
   for (const road of city.roads) {
     g.beginPath();
     for (const [x, z] of road.points) g.lineTo(x, z);

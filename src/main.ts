@@ -32,7 +32,8 @@ async function start() {
     R.init(),
   ]);
   progress(2, "Preparing streets and suspension…");
-  const quality = document.querySelector("select")!;
+  const quality =
+    document.querySelector<HTMLSelectElement>(".settings select")!;
   const view = createScene(city, byId("view") as HTMLCanvasElement, quality);
   const { spawn } = city;
   const { left, right, top, bottom } = city;

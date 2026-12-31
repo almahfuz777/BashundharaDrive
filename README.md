@@ -29,6 +29,8 @@ Open [the local drive](http://127.0.0.1:31980) or the URL Vite prints. The first
 
 **Map** — Tap the minimap or press **M** to pause. Pinch, scroll or use **+** and **−** to zoom from 1× to 8×. Drag to pan. Tap the zoom level to fit the entire map. Tap outside the popup or choose **Close** to resume.
 
+**Find a place** lists OpenStreetMap landmarks by category. Choose one to zoom in and set your waypoint. Zoom in further for nearby schools, shops, clinics and street names. Place pins use mapped locations or the center of a site, so the nearest entrance may be elsewhere.
+
 Tap or click the map to set or move a waypoint. Click the marker again, right-click the map or choose **Remove waypoint** to clear it. The orange marker shows the direction on the minimap, and the distance is measured in a straight line.
 
 Engine and tire sounds start with the first driving input. Use the **Sound** button to mute them. Your browser remembers the setting.
