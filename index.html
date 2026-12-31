@@ -8,8 +8,8 @@
     />
     <title>BashundharaDrive • Free Drive</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-CaHcFRDi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bh315ddz.css">
+    <script type="module" crossorigin src="./assets/index-CKp5sfkW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkERid57.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -82,7 +82,9 @@
     <dialog aria-labelledby="mapTitle">
       <div class="mapRow">
         <h2 id="mapTitle"></h2>
-        <small>● You · North up</small>
+        <select id="places" aria-label="Set a waypoint by place">
+          <option value="" disabled selected>Find a place</option>
+        </select>
         <div class="zoom" role="group" aria-label="Map zoom">
           <button id="zoomOut" disabled aria-label="Zoom out">−</button>
           <button
@@ -94,7 +96,7 @@
           </button>
           <button id="zoomIn" aria-label="Zoom in">+</button>
         </div>
-        <button id="closeMap">Close<span> · M</span></button>
+        <button id="closeMap" autofocus>Close<span> · M</span></button>
       </div>
       <canvas
         id="overview"
