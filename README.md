@@ -22,6 +22,12 @@ Open [the local drive](http://127.0.0.1:31980) or the URL Vite prints. The first
 | A / D | Steer left / right |
 | Space | Handbrake |
 | R | Return to the starting road |
+| M or click the minimap | Open the full map and pause driving |
+| M or Escape | Close the map and resume driving |
+
+Click the map to set or move a waypoint. Click the marker again, right-click the map or choose **Remove waypoint** to clear it. The orange marker shows the direction on the minimap, and the distance is measured in a straight line.
+
+Engine and tire sounds start with the first driving input. Use the **Sound** button to mute them. Your browser remembers the setting.
 
 Choose **Auto**, **Low**, **Medium** or **High** in the upper right. Low reduces render resolution and disables shadows. On a dual-GPU laptop, select the high-performance GPU for the browser if needed. The game warns near the map edge and resets the car if it leaves.
 
@@ -46,6 +52,12 @@ Road widths and building heights use mapped tags when available. Missing values 
 The browser scripts use Playwright with installed Chrome. The collision and intersection test uses the default Bashundhara spawn. Browser screenshots go to `.cache/`. Serve the production build over HTTP. Relative paths support GitHub Pages project sites.
 
 Three.js batches static geometry and instances vegetation. Rapier runs at 60 fixed steps per second. The browser loads nearby building geometry and colliders from local tiles and releases distant tiles.
+
+## Contributing
+
+Start in [src/main.ts](src/main.ts) to follow startup and the fixed physics loop. Rendering and camera code live in [rendering](src/rendering), map tiles and scenery in [world](src/world), and the car, physics and sound in [vehicle](src/vehicle). The [UI](src/ui) owns the HUD and waypoint interactions.
+
+Run the npm commands from the repository root. The [map scripts](scripts/map) convert OSM data into local meters, with X pointing east and Z south. Keep the road atlas and waypoint coordinates in that same space. Run both test commands above before submitting gameplay changes. The [browser checks](tests/browser.mjs) use the default Bashundhara route.
 
 ## Map credits
 
