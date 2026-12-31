@@ -10,6 +10,7 @@ public/map.json
 *.[mM][dD]
 *.markdown
 *.mdx
+!/README.md
 plans/
 .plan/
 *.plan
