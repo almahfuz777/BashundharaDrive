@@ -1,7 +1,9 @@
+import { landmarks } from "./landmarks.mjs";
 import fs from "node:fs";
 import clip from "polygon-clipping";
 import {
   download,
+  downloadPlaces,
   config,
   bounds,
   key,
@@ -11,7 +13,22 @@ import {
   mx,
   mz,
 } from "./download.mjs";
+const project = (p) => [
+  Math.round((p.lon - lon) * mx * 100) / 100,
+  Math.round((lat - p.lat) * mz * 100) / 100,
+];
 const manifest = "public/map.json";
+async function publish(map) {
+  map.places = landmarks(await downloadPlaces(), project, map);
+  // Keep only water and park outlines in the overview. Buildings stay in streamed tiles.
+  map.surfaces = map.tiles.flatMap((id) =>
+    JSON.parse(fs.readFileSync("public/" + map.dir + "/" + id + ".json"))
+      .areas.filter((a) => a.type !== "house")
+      .map(({ type, rings }) => ({ type, rings })),
+  );
+  fs.writeFileSync(manifest + ".tmp", JSON.stringify(map));
+  fs.renameSync(manifest + ".tmp", manifest);
+}
 const old = fs.existsSync(manifest) && JSON.parse(fs.readFileSync(manifest));
 if (
   !refresh &&
@@ -19,13 +36,11 @@ if (
   JSON.stringify(old.config.spawnNear) === JSON.stringify(config.spawnNear) &&
   old.key === key &&
   old.tiles.every((t) => fs.existsSync("public/" + old.dir + "/" + t + ".json"))
-)
+) {
+  if (!old.places || !old.surfaces) await publish(old);
   process.exit();
+}
 const elements = await download();
-const project = (p) => [
-  Math.round((p.lon - lon) * mx * 100) / 100,
-  Math.round((lat - p.lat) * mz * 100) / 100,
-];
 const [s, w, n, e] = bounds;
 const [left, top] = project({ lat: n, lon: w }),
   [right, bottom] = project({ lat: s, lon: e });
@@ -284,8 +299,7 @@ const map = {
   bottom,
   config,
 };
-fs.writeFileSync(manifest + ".tmp", JSON.stringify(map));
-fs.renameSync(manifest + ".tmp", manifest);
+await publish(map);
 console.log({
   spawn,
   blocks,

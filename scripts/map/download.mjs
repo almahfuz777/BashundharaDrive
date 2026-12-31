@@ -56,34 +56,7 @@ export async function download() {
           "[out:json][timeout:100];(" +
           filters.map((filter) => filter + "(" + box + ");").join("") +
           ");out geom;";
-        for (let k = 0; k < 4; k++)
-          try {
-            console.log("Fetching", file);
-            const host = [
-              "maps.mail.ru/osm/tools/overpass",
-              "overpass-api.de",
-              "overpass.private.coffee",
-              "maps.mail.ru/osm/tools/overpass",
-            ][k];
-            const res = await fetch(
-              "https://" +
-                host +
-                "/api/interpreter?data=" +
-                encodeURIComponent(q),
-              { signal: AbortSignal.timeout(115000) },
-            );
-            if (!res.ok) throw Error(String(res.status));
-            const data = await res.json();
-            if (data.remark || !data.elements?.length)
-              throw Error(data.remark || "Empty response");
-            fs.writeFileSync(file + ".tmp", JSON.stringify(data));
-            fs.renameSync(file + ".tmp", file);
-            break;
-          } catch (err) {
-            console.warn(err.message);
-            if (k === 3) throw Error("Map fetch failed. Retry npm run map.");
-            await delay(1500 * 2 ** k);
-          }
+        await fetchQuery(q, file);
       }
       for (const item of JSON.parse(fs.readFileSync(file)).elements)
         all.set(item.type + item.id, item);
@@ -91,3 +64,50 @@ export async function download() {
   return [...all.values()];
 }
 if (import.meta.main) console.log((await download()).length, "features");
+
+async function fetchQuery(q, file, allowEmpty = false) {
+  for (let k = 0; k < 4; k++)
+    try {
+      console.log("Fetching", file);
+      const host = [
+        "maps.mail.ru/osm/tools/overpass",
+        "overpass-api.de",
+        "overpass.private.coffee",
+        "maps.mail.ru/osm/tools/overpass",
+      ][k];
+      const res = await fetch(
+        "https://" + host + "/api/interpreter?data=" + encodeURIComponent(q),
+        { signal: AbortSignal.timeout(115000) },
+      );
+      if (!res.ok) throw Error(String(res.status));
+      const data = await res.json();
+      if (
+        data.remark ||
+        !Array.isArray(data.elements) ||
+        (!allowEmpty && !data.elements.length)
+      )
+        throw Error(data.remark || "Empty response");
+      fs.writeFileSync(file + ".tmp", JSON.stringify(data));
+      fs.renameSync(file + ".tmp", file);
+      break;
+    } catch (err) {
+      console.warn(err.message);
+      if (k === 3) throw Error("Map fetch failed. Retry npm run map.");
+      await delay(1500 * 2 ** k);
+    }
+}
+
+// Institutions often have a separate campus or entrance node outside the building layer.
+export async function downloadPlaces() {
+  const dir = ".cache/" + key;
+  fs.mkdirSync(dir, { recursive: true });
+  const file = dir + "/places.json";
+  if (refresh || !fs.existsSync(file)) {
+    const q =
+      '[out:json][timeout:90];nwr[~"^name(:en|:bn)?$"~"."][~"^(amenity|healthcare|tourism|leisure|shop|office|building|public_transport|railway|historic|sport|natural|landuse)$"~"."](' +
+      bounds.join(",") +
+      ");out center;";
+    await fetchQuery(q, file, true);
+  }
+  return JSON.parse(fs.readFileSync(file)).elements;
+}

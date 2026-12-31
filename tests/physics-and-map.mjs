@@ -9,6 +9,23 @@ assert.equal(map.key, key);
 assert.ok(Math.abs(map.right - map.left - (bounds[3] - bounds[1]) * mx) < 0.02);
 assert.ok(Math.abs(map.bottom - map.top - (bounds[2] - bounds[0]) * mz) < 0.02);
 if (map.config.name === "Bashundhara R/A") {
+  for (const name of [
+    "North South University",
+    "Bashundhara Kings Arena",
+    "Jamuna Future Park",
+  ]) {
+    assert.ok(
+      map.places.some((place) => place.name === name),
+      name,
+    );
+  }
+  assert.ok(map.surfaces.some((a) => a.type === "water"));
+  for (const {
+    p: [x, z],
+  } of map.places)
+    assert.ok(
+      x >= map.left && x <= map.right && z >= map.top && z <= map.bottom,
+    );
   for (const letter of "ABCDEFGHIJKLMNP")
     assert.ok(
       blocks.some((b) => b.name === "Block " + letter && b.distance < 100),
