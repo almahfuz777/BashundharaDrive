@@ -31,7 +31,7 @@ main {
   );
 }
 header,
-label,
+.settings,
 section,
 aside,
 footer,
@@ -88,9 +88,19 @@ output {
   border: 1px solid #ffffff36;
   box-shadow: 0 6px 20px #0a192629;
 }
-label {
+.settings {
   top: var(--pad);
   right: var(--pad);
+  display: flex;
+  gap: 8px;
+}
+#sound {
+  font-size: 12px;
+}
+#sound[aria-pressed="true"] {
+  color: var(--lime);
+}
+label {
   display: flex;
   align-items: center;
   padding-left: 15px;
@@ -244,5 +254,13 @@ p {
   aside {
     transform: scale(0.8);
     transform-origin: right bottom;
+  }
+}
+
+@media (max-width: 520px) {
+  .settings {
+    top: 108px;
+    left: var(--pad);
+    right: auto;
   }
 }

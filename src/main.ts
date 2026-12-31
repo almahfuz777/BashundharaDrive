@@ -1,3 +1,4 @@
+import { drivingSound } from "./vehicle/sound";
 import { createScene } from "./rendering/scene";
 import { chaseCamera } from "./rendering/chase-camera";
 import { TileStream } from "./world/tile-stream";
@@ -42,6 +43,7 @@ async function start() {
   const { model, wheels, brake } = coupe();
   view.scene.add(model);
   const camera = chaseCamera(view.camera, drive.world, spawn.yaw);
+  const sound = drivingSound();
   const mapDialog = document.querySelector("dialog")!;
   const display = hud(city),
     keys = new Set<string>();
@@ -78,6 +80,7 @@ async function start() {
     if (failed) return;
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
+    sound(drive.speed, keys, mapDialog.open);
     // Keep the clock current while the modal pauses physics and rendering.
     if (mapDialog.open) {
       keys.clear();
