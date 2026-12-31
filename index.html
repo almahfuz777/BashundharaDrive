@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
     <title>BashundharaDrive • Free Drive</title>
     <link rel="icon" href="data:," />
   </head>
@@ -14,7 +17,8 @@
         <div class="location"><b id="area"></b><small id="road"></small></div>
       </header>
       <div class="settings">
-        <button id="sound" aria-pressed="true">Sound on</button>
+        <button id="reset">Reset</button
+        ><button id="sound" aria-pressed="true">Sound on</button>
         <label
           >GRAPHICS
           <select aria-label="Graphics quality">
@@ -50,12 +54,34 @@
         rel="noopener"
         >© OpenStreetMap contributors</a
       >
+      <div id="controls" role="group" aria-label="Driving controls">
+        <div>
+          <button data-key="KeyA" aria-label="Steer left">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 4L7 12L15 20" />
+            </svg>
+          </button>
+          <button data-key="KeyD" aria-label="Steer right">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4L17 12L9 20" />
+            </svg>
+          </button>
+        </div>
+        <div>
+          <button data-key="Space">HANDBRAKE</button>
+          <button data-key="KeyS" aria-label="Brake or reverse">
+            BRAKE<br />REV
+          </button>
+          <button data-key="KeyW" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
       <output hidden></output>
     </main>
     <dialog aria-labelledby="mapTitle">
       <div class="mapRow">
         <h2 id="mapTitle"></h2>
-        <small>● You · North up</small><button id="closeMap">Close · M</button>
+        <small>● You · North up</small
+        ><button id="closeMap">Close<span> · M</span></button>
       </div>
       <canvas
         id="overview"

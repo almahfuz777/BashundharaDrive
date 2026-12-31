@@ -7,7 +7,8 @@ export function hud(city: City) {
   const atlas = document.createElement("canvas");
   const scale = Math.min(
     1.5,
-    6000 / Math.max(city.right - city.left, city.bottom - city.top),
+    (matchMedia("(any-pointer: coarse)").matches ? 2560 : 6000) /
+      Math.max(city.right - city.left, city.bottom - city.top),
   );
   atlas.width = (city.right - city.left) * scale;
   atlas.height = (city.bottom - city.top) * scale;

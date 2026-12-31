@@ -8,6 +8,7 @@ import { coupe } from "./vehicle/model";
 import { hud, byId } from "./ui/hud";
 import type { City } from "./world/types";
 import "./ui/hud.css";
+import { drivingControls } from "./ui/controls";
 
 const loading = byId("loading");
 function progress(n: number, text: string) {
@@ -46,7 +47,7 @@ async function start() {
   const sound = drivingSound();
   const mapDialog = document.querySelector("dialog")!;
   const display = hud(city),
-    keys = new Set<string>();
+    { keys, clear: releaseControls } = drivingControls(mapDialog, reset);
   progress(3, "Loading " + spawn.name + "…");
   await stream.update(spawn.x, spawn.z, view.range);
   const clear = new Set<string>();
@@ -63,18 +64,10 @@ async function start() {
   function reset() {
     drive.reset(spawn);
     camera.reset();
-    keys.clear();
+    releaseControls();
     delete document.querySelector("main")!.dataset.collision;
     stream.update(spawn.x, spawn.z, view.range).catch(fail);
   }
-  window.addEventListener("keydown", (e) => {
-    if (mapDialog.open || e.target === quality || e.code === "KeyM") return;
-    if (e.code === "Space") e.preventDefault();
-    if (e.code === "KeyR" && !e.repeat) reset();
-    keys.add(e.code);
-  });
-  window.addEventListener("keyup", (e) => keys.delete(e.code));
-  window.addEventListener("blur", () => keys.clear());
   const notice = document.querySelector("output")!;
   function frame(now: number) {
     if (failed) return;
@@ -83,7 +76,7 @@ async function start() {
     sound(drive.speed, keys, mapDialog.open);
     // Keep the clock current while the modal pauses physics and rendering.
     if (mapDialog.open) {
-      keys.clear();
+      releaseControls();
       requestAnimationFrame(frame);
       return;
     }

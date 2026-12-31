@@ -1,3 +1,4 @@
+import { checkMobile } from "./mobile.mjs";
 import { checkSound, monitorAudio } from "./audio.mjs";
 import { checkNavigation } from "./navigation.mjs";
 import { chromium } from "playwright";
@@ -99,6 +100,8 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log("Offline browser drive passed");
+  await page.close();
+  await checkMobile(browser, url);
 } finally {
   await browser.close();
   await server.close();

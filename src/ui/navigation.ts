@@ -29,12 +29,14 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
   const { left, top, right, bottom } = city;
   const width = right - left,
     height = bottom - top;
+  const touch = matchMedia("(any-pointer: coarse)").matches;
   const pin = "#ff8965";
   let car: Point = [city.spawn.x, city.spawn.z],
     target: Point | undefined;
   dialog.querySelector("h2")!.textContent = city.config.name;
   canvas.style.aspectRatio = width + " / " + height;
-  canvas.style.maxWidth = "calc((100dvh - 220px) * " + width / height + ")";
+  canvas.style.maxWidth =
+    "calc((100dvh - " + (touch ? 150 : 220) + "px) * " + width / height + ")";
 
   function describe() {
     const d = target ? Math.hypot(target[0] - car[0], target[1] - car[1]) : 0;
@@ -42,7 +44,9 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
       d >= 1000 ? (d / 1000).toFixed(2) + " km" : Math.round(d) + " m";
     status.textContent = target
       ? "Waypoint · " + text + " away"
-      : "Click the map to set a waypoint";
+      : touch
+        ? "Tap to set a waypoint"
+        : "Click the map to set a waypoint";
     distance.hidden = !target;
     distance.textContent = target ? text : "";
     remove.disabled = !target;

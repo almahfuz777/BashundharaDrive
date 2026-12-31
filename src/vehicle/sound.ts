@@ -72,7 +72,7 @@ export function drivingSound() {
   function unlock() {
     if (!enabled || !window.AudioContext) return;
     engine ??= createEngine();
-    if (engine.ctx.state === "suspended") void engine.ctx.resume();
+    if (engine.ctx.state !== "running") void engine.ctx.resume();
   }
   label();
   button.onclick = () => {
@@ -86,6 +86,10 @@ export function drivingSound() {
     if (!e.repeat && ["KeyW", "KeyS", "KeyA", "KeyD", "Space"].includes(e.code))
       unlock();
   });
+  // Some mobile browsers allow audio only when the first touch ends.
+  const controls = document.getElementById("controls")!;
+  controls.addEventListener("pointerdown", unlock);
+  controls.addEventListener("pointerup", unlock);
   function silence() {
     engine?.update(0, false, false, false);
   }

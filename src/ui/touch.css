@@ -1,0 +1,251 @@
+#controls,
+#reset {
+  display: none;
+}
+
+@media (any-pointer: coarse) {
+  body {
+    --left: max(12px, env(safe-area-inset-left));
+    --right: max(12px, env(safe-area-inset-right));
+    --top: calc(10px + env(safe-area-inset-top));
+    --bottom: calc(22px + env(safe-area-inset-bottom));
+    --button: clamp(54px, 16vw, 82px);
+    overscroll-behavior: none;
+  }
+  main,
+  #view {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #controls {
+    display: flex;
+    position: absolute;
+    bottom: var(--bottom);
+    left: var(--left);
+    right: var(--right);
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  #controls div {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  #controls button {
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    width: var(--button);
+    height: var(--button);
+    border-radius: 22px;
+    border: 2px solid #ffffff99;
+    background: #0d1d2aca;
+    color: white;
+    box-shadow: 0 3px 10px #07101d33;
+    padding: 0;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #controls svg {
+    width: 46%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #controls [data-key="KeyW"] {
+    height: calc(var(--button) * 1.32);
+    color: var(--lime);
+    border-color: var(--lime);
+  }
+  #controls [data-key="KeyS"] {
+    height: calc(var(--button) * 1.1);
+    color: #ffb099;
+    font-size: 10px;
+  }
+  #controls [data-key="Space"] {
+    font-size: 10px;
+    height: 48px;
+    width: 92px;
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--button) * 1.32 + 9px);
+    border-radius: 14px;
+  }
+  #controls button.held {
+    background: var(--lime);
+    color: #112331;
+    border-color: var(--lime);
+    transform: scale(0.95);
+  }
+  #controls [data-key="KeyS"].held {
+    background: #ff9574;
+    border-color: #ff9574;
+  }
+  #reset {
+    display: block;
+  }
+  footer,
+  #area,
+  .settings label {
+    font-size: 0;
+  }
+  footer,
+  #area {
+    display: none;
+  }
+  header {
+    top: var(--top);
+    left: var(--left);
+    display: grid;
+    gap: 4px;
+  }
+  header .brand {
+    font-size: 18px;
+  }
+  .location {
+    border: 0;
+    padding: 0;
+    display: block;
+  }
+  #road {
+    display: block;
+    max-width: 48vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 4px #081620;
+  }
+  .settings {
+    top: var(--top);
+    left: auto;
+    right: var(--right);
+    gap: 5px;
+  }
+  .settings button,
+  .settings #sound,
+  .settings select {
+    font-size: 12px;
+    padding: 6px 9px;
+    min-height: 44px;
+  }
+  .settings label {
+    padding: 0;
+  }
+  .settings select {
+    margin: 0;
+    border-radius: 8px;
+  }
+  section {
+    bottom: auto;
+    top: calc(var(--top) + 58px);
+    left: var(--left);
+    width: clamp(84px, 25vmin, 124px);
+    border-width: 2px;
+  }
+  section strong {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  #distance {
+    font-size: 11px;
+    top: calc(100% + 14px);
+    bottom: auto;
+    padding: 4px 7px;
+  }
+  aside {
+    bottom: auto;
+    right: var(--right);
+    top: calc(var(--top) + 56px);
+    transform: none;
+  }
+  aside b {
+    font-size: 38px;
+    letter-spacing: -2px;
+    -webkit-text-stroke: 1px;
+  }
+  aside span {
+    margin-left: 5px;
+    font-size: 10px;
+  }
+  aside em {
+    font-size: 14px;
+    padding: 2px 5px;
+    vertical-align: 5px;
+    margin-right: 8px;
+  }
+  .bar {
+    width: 110px;
+    margin-top: 5px;
+  }
+  #meter {
+    height: 5px;
+  }
+  main a {
+    font-size: 10px;
+    bottom: calc(4px + env(safe-area-inset-bottom));
+    right: var(--right);
+  }
+  output {
+    top: 38%;
+    font-size: 11px;
+    padding: 7px;
+  }
+  dialog {
+    padding: 10px;
+    width: min(94vw, 1100px);
+    max-height: 94dvh;
+    max-width: calc(100vw - var(--left) - var(--right));
+  }
+  dialog .mapRow {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .mapRow button {
+    min-height: 44px;
+    padding: 7px 10px;
+    flex-shrink: 0;
+  }
+  #overview {
+    margin: 6px auto;
+    touch-action: manipulation;
+  }
+  dialog a {
+    margin-top: 2px;
+  }
+  #closeMap span {
+    display: none;
+  }
+  @media (max-width: 580px) {
+    .settings {
+      top: calc(var(--top) + 54px);
+    }
+    #reset {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
+    }
+    aside {
+      top: calc(var(--top) + 108px);
+    }
+    #controls [data-key="Space"] {
+      right: 0;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    body {
+      --button: clamp(52px, 16vh, 70px);
+    }
+    #controls [data-key="Space"] {
+      position: static;
+      width: 80px;
+    }
+    .mapRow small {
+      display: none;
+    }
+  }
+}

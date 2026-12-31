@@ -54,9 +54,10 @@ export function createScene(
   addRoadsideTrees(scene, city);
   let range = 300;
   function configure() {
+    const touch = matchMedia("(any-pointer: coarse)").matches;
     const mode =
       quality.value === "Auto"
-        ? integrated || navigator.hardwareConcurrency < 6
+        ? touch || integrated || navigator.hardwareConcurrency < 6
           ? "Low"
           : "Medium"
         : quality.value;
@@ -67,7 +68,7 @@ export function createScene(
     sky.scale.setScalar(range / 550);
     scene.fog = new T.Fog(0xe7eff1, range * 0.12, range - 25);
     renderer.setPixelRatio(
-      Math.min(devicePixelRatio, high ? 1.5 : low ? 0.72 : 1),
+      Math.min(devicePixelRatio, high ? 1.5 : low && !touch ? 0.72 : 1),
     );
     renderer.setSize(innerWidth, innerHeight, false);
     renderer.shadowMap.enabled = !low;
@@ -79,6 +80,8 @@ export function createScene(
       sun.shadow.mapSize.setScalar(resolution);
     }
     camera.aspect = innerWidth / innerHeight;
+    // Widen the portrait view so the car leaves room for the surrounding street.
+    camera.fov = touch && camera.aspect < 1 ? 78 : 62;
     camera.updateProjectionMatrix();
   }
   quality.value = localStorage.getItem("quality") || "Auto";
