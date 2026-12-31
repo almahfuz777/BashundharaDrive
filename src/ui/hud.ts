@@ -1,4 +1,4 @@
-import type { City } from "./types";
+import type { City } from "../world/types";
 export const byId = (id: string) => document.getElementById(id)!;
 export function hud(city: City) {
   byId("area").textContent = city.config.name;

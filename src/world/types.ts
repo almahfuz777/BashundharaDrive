@@ -1,3 +1,4 @@
+// Local coordinates are meters east and south of the configured center.
 export type Point = [number, number];
 export type Road = {
   points: Point[];

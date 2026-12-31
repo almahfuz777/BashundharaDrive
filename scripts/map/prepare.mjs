@@ -40,6 +40,7 @@ function tile([x, z]) {
   const id = Math.floor(x / size) + "_" + Math.floor(z / size);
   return (tiles[id] ??= { areas: [], trees: [] });
 }
+// Join roads by shared OSM nodes so grade-separated crossings stay disconnected.
 function root(id) {
   if (!parents.has(id)) parents.set(id, id);
   while (id !== parents.get(id)) {
@@ -236,6 +237,7 @@ for (const road of roads) {
     });
   }
 }
+// Check the rotated chassis and the first ten meters of travel for walls.
 const spawn = candidates
   .sort((a, b) => a.score - b.score)
   .find(({ x, z, yaw }) => {

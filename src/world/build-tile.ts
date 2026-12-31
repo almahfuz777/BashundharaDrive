@@ -1,7 +1,8 @@
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import earcut from "earcut";
-import type { Tile, City, Point } from "./types";
+import type { Tile } from "./types";
+import { vegetation } from "./vegetation";
 const palette = [
   "#f5deb9",
   "#e8aca0",
@@ -41,29 +42,6 @@ const ground = new T.MeshLambertMaterial({
   vertexColors: true,
   side: T.DoubleSide,
 });
-const leaves = new T.DodecahedronGeometry(1),
-  trunks = new T.CylinderGeometry(0.11, 0.18, 3.6, 6);
-const leafMat = new T.MeshLambertMaterial(),
-  wood = new T.MeshLambertMaterial({ color: "#76563c" });
-export function vegetation(points: Point[]) {
-  const group = new T.Group();
-  const tops = new T.InstancedMesh(leaves, leafMat, points.length),
-    bases = new T.InstancedMesh(trunks, wood, points.length);
-  const dummy = new T.Object3D();
-  points.forEach(([x, z], i) => {
-    const r = 1.45 + Math.abs(Math.sin(x * z)) * 0.85;
-    dummy.position.set(x, 4.3, z);
-    dummy.scale.set(r, r * 1.24, r);
-    dummy.rotation.y = x;
-    dummy.updateMatrix();
-    tops.setMatrixAt(i, dummy.matrix);
-    tops.setColorAt(i, new T.Color(["#6eaa57", "#458666", "#95b95c"][i % 3]));
-    bases.setMatrixAt(i, new T.Matrix4().makeTranslation(x, 1.8, z));
-  });
-  tops.castShadow = true;
-  group.add(tops, bases);
-  return group;
-}
 class Batch {
   pos: number[] = [];
   uv: number[] = [];
@@ -87,7 +65,7 @@ class Batch {
     return m;
   }
 }
-function build(data: Tile, world: R.World) {
+export function buildTile(data: Tile, world: R.World) {
   const group = new T.Group(),
     side = new Batch(),
     flat = new Batch();
@@ -174,57 +152,4 @@ function build(data: Tile, world: R.World) {
       });
     },
   };
-}
-export class Stream {
-  active = new Map<string, ReturnType<typeof build>>();
-  pending = new Map<string, Promise<void>>();
-  wanted = new Set<string>();
-  scene: T.Scene;
-  city: City;
-  world: R.World;
-  constructor(scene: T.Scene, city: City, world: R.World) {
-    this.scene = scene;
-    this.city = city;
-    this.world = world;
-  }
-  update(x: number, z: number, r: number) {
-    const { city, active, pending } = this;
-    this.wanted.clear();
-    for (const key of city.tiles) {
-      const [a, b, c, d] = city.extents[key];
-      const dist = Math.hypot(
-        Math.max(0, a - x, x - c),
-        Math.max(0, b - z, z - d),
-      );
-      if (dist > r) {
-        if (dist > r + 100 && active.has(key)) {
-          active.get(key)!.dispose();
-          active.delete(key);
-        }
-        continue;
-      }
-      this.wanted.add(key);
-      if (active.has(key) || pending.has(key)) continue;
-      pending.set(
-        key,
-        fetch("./" + city.dir + "/" + key + ".json")
-          .then((res) => res.json())
-          .then((tile: Tile) => {
-            if (!this.wanted.has(key)) return;
-            const part = build(tile, this.world);
-            active.set(key, part);
-            this.scene.add(part.group);
-          })
-          .finally(() => pending.delete(key)),
-      );
-    }
-    return Promise.all(pending.values());
-  }
-  safe(x: number, z: number) {
-    for (const key of this.pending.keys()) {
-      const [a, b, c, d] = this.city.extents[key];
-      if (x > a - 10 && x < c + 10 && z > b - 10 && z < d + 10) return false;
-    }
-    return true;
-  }
 }

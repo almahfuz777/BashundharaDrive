@@ -1,6 +1,7 @@
 import R from "@dimforge/rapier3d-compat";
-import type { Spawn } from "./types.ts";
+import type { Spawn } from "../world/types.ts";
 export const step = 1 / 60;
+// Wheel order is front left, front right, rear left, rear right.
 export const mounts = [
   [-0.79, -1.35],
   [0.79, -1.35],

@@ -1,6 +1,6 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { mounts } from "./drive";
+import { mounts } from "./physics";
 export function coupe() {
   const model = new T.Group();
   const paint = new T.MeshStandardMaterial({

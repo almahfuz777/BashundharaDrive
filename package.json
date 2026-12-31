@@ -2,13 +2,13 @@
   "name": "openworld",
   "version": "1.0.0",
   "scripts": {
-    "test": "node prepare.mjs && node tests.mjs",
-    "dev": "node prepare.mjs && vite --host 127.0.0.1 --port 31980",
-    "build": "node prepare.mjs && tsc && vite build",
-    "map": "node prepare.mjs --refresh",
+    "test": "node scripts/map/prepare.mjs && node tests/physics-and-map.mjs",
+    "dev": "node scripts/map/prepare.mjs && vite --host 127.0.0.1 --port 31980",
+    "build": "node scripts/map/prepare.mjs && tsc && vite build",
+    "map": "node scripts/map/prepare.mjs --refresh",
     "preview": "vite preview --host 127.0.0.1 --port 31981",
-    "browser": "npm run build && node browser.mjs",
-    "profile": "npm run build && node profile.mjs"
+    "browser": "npm run build && node tests/browser.mjs",
+    "profile": "npm run build && node scripts/profile.mjs"
   },
   "type": "module",
   "dependencies": {

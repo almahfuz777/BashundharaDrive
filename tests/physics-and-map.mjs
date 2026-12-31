@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import R from "@dimforge/rapier3d-compat";
-import { Drive } from "./src/drive.ts";
-import { bounds, mx, mz, key } from "./download.mjs";
+import { Drive } from "../src/vehicle/physics.ts";
+import { bounds, mx, mz, key } from "../scripts/map/download.mjs";
 const map = JSON.parse(fs.readFileSync("public/map.json"));
 const { spawn, blocks, roads } = map;
 assert.equal(map.key, key);
