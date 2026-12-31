@@ -1,3 +1,4 @@
+import { mapViewport } from "./map-viewport";
 import "./navigation.css";
 import type { City, Point } from "../world/types";
 
@@ -51,6 +52,7 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     distance.textContent = target ? text : "";
     remove.disabled = !target;
   }
+  const getView = mapViewport(canvas, paint, place);
   function paint() {
     if (!dialog.open) return;
     const box = canvas.getBoundingClientRect();
@@ -58,10 +60,22 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     canvas.width = Math.round(box.width * ratio);
     canvas.height = Math.round(box.height * ratio);
     ctx.scale(ratio, ratio);
-    const sx = box.width / width,
-      sy = box.height / height;
-    const project = ([x, z]: Point): Point => [(x - left) * sx, (z - top) * sy];
-    ctx.drawImage(atlas, 0, 0, box.width, box.height);
+    const { u, v, zoom } = getView();
+    const project = ([x, z]: Point): Point => [
+      ((x - left) / width - u) * box.width * zoom,
+      ((z - top) / height - v) * box.height * zoom,
+    ];
+    ctx.drawImage(
+      atlas,
+      u * atlas.width,
+      v * atlas.height,
+      atlas.width / zoom,
+      atlas.height / zoom,
+      0,
+      0,
+      box.width,
+      box.height,
+    );
     ctx.font = "bold 12px Arial";
     ctx.textAlign = "center";
     ctx.lineJoin = "round";
@@ -71,7 +85,7 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     for (const block of city.blocks) {
       const [x, y] = project(block.p);
       const label =
-        box.width < 850 ? block.name.replace("Block ", "") : block.name;
+        box.width * zoom < 850 ? block.name.replace("Block ", "") : block.name;
       ctx.strokeText(label, x, y);
       ctx.fillText(label, x, y);
     }
@@ -109,15 +123,16 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
   remove.onclick = clear;
   canvas.oncontextmenu = (e) => {
     e.preventDefault();
-    clear();
+    if (!touch) clear();
   };
-  canvas.onclick = (e) => {
-    const box = canvas.getBoundingClientRect();
-    const x = left + ((e.clientX - box.left) * width) / box.width;
-    const z = top + ((e.clientY - box.top) * height) / box.height;
+  function place(u: number, v: number, zoom: number) {
+    const x = left + u * width,
+      z = top + v * height;
     if (
       target &&
-      (Math.hypot(x - target[0], z - target[1]) * box.width) / width < 12
+      (Math.hypot(x - target[0], z - target[1]) * canvas.clientWidth * zoom) /
+        width <
+        (touch ? 18 : 12)
     ) {
       clear();
       return;
@@ -128,7 +143,7 @@ export function navigation(city: City, atlas: HTMLCanvasElement) {
     }
     target = [x, z];
     paint();
-  };
+  }
   window.addEventListener("resize", paint);
   window.addEventListener("keydown", (e) => {
     if (

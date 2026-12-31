@@ -6,7 +6,7 @@ Drive through Bashundhara Residential Area in Dhaka in a browser. Start on Sayem
 
 ## Start driving
 
-Use Node.js 24, npm and a WebGL 2 browser with a keyboard. From the repository root run
+Use Node.js 24, npm and a WebGL 2 browser with touch or keyboard input. From the repository root run
 
 ```sh
 npm ci
@@ -25,11 +25,15 @@ Open [the local drive](http://127.0.0.1:31980) or the URL Vite prints. The first
 | M or click the minimap | Open the full map and pause driving |
 | M or Escape | Close the map and resume driving |
 
-Click the map to set or move a waypoint. Click the marker again, right-click the map or choose **Remove waypoint** to clear it. The orange marker shows the direction on the minimap, and the distance is measured in a straight line.
+**Phone or tablet** — Hold **Gas** with your right thumb and steer with the arrows on the left. Hold **Brake / Rev** to slow down and then reverse. Tap **Reset** to return to the starting road. Portrait and landscape are supported. Auto graphics selects Low for touchscreens.
+
+**Map** — Tap the minimap or press **M** to pause. Pinch, scroll or use **+** and **−** to zoom from 1× to 8×. Drag to pan. Tap the zoom level to fit the entire map. Tap outside the popup or choose **Close** to resume.
+
+Tap or click the map to set or move a waypoint. Click the marker again, right-click the map or choose **Remove waypoint** to clear it. The orange marker shows the direction on the minimap, and the distance is measured in a straight line.
 
 Engine and tire sounds start with the first driving input. Use the **Sound** button to mute them. Your browser remembers the setting.
 
-Choose **Auto**, **Low**, **Medium** or **High** in the upper right. Low reduces render resolution and disables shadows. On a dual-GPU laptop, select the high-performance GPU for the browser if needed. The game warns near the map edge and resets the car if it leaves.
+Choose **Auto**, **Low**, **Medium** or **High** in the upper right. Low shortens the view distance and disables shadows. On a dual-GPU laptop, select the high-performance GPU for the browser if needed. The game warns near the map edge and resets the car if it leaves.
 
 ## Map coverage
 
@@ -49,7 +53,7 @@ Road widths and building heights use mapped tags when available. Missing values 
 | `npm run browser` | Build and drive the default route in Chrome with external requests blocked |
 | `npm run profile` | Measure 60 seconds of repeated driving at 1080p on Medium |
 
-The browser scripts use Playwright with installed Chrome. The collision and intersection test uses the default Bashundhara spawn. Browser screenshots go to `.cache/`. Serve the production build over HTTP. Relative paths support GitHub Pages project sites.
+The browser scripts use Playwright with installed Chrome, including phone and tablet emulation. The collision and intersection test uses the default Bashundhara spawn. Browser screenshots go to `.cache/`. Serve the production build over HTTP. Relative paths support GitHub Pages project sites.
 
 Three.js batches static geometry and instances vegetation. Rapier runs at 60 fixed steps per second. The browser loads nearby building geometry and colliders from local tiles and releases distant tiles.
 

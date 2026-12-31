@@ -57,13 +57,26 @@ export async function checkMobile(browser, url) {
   await touch("touchEnd");
   await page.tap("#reset");
   await page.tap("#openMap");
+  const rect = await page.locator("#overview").boundingBox();
+  const finger = (id, dx) => ({
+    id,
+    x: rect.x + rect.width / 2 + dx,
+    y: rect.y + rect.height / 2,
+  });
+  await touch("touchStart", finger(1, -25), finger(2, 25));
+  await touch("touchMove", finger(1, -75), finger(2, 75));
+  await touch("touchEnd");
+  await page.waitForFunction(
+    () => parseFloat(document.getElementById("fitMap").textContent) > 2,
+  );
+  assert.equal(await page.isDisabled("#remove"), true);
   await page.tap("#overview");
   await page.waitForSelector("#distance", { state: "attached" });
   assert.equal(await page.locator("#remove").isEnabled(), true);
   await page.setViewportSize({ width: 844, height: 390 });
   await page.waitForTimeout(350);
   await page.screenshot({ path: ".cache/touch-map.png", scale: "css" });
-  await page.tap("#closeMap");
+  await page.touchscreen.tap(3, 3);
   await page.waitForSelector("#distance");
   await page.screenshot({ path: ".cache/landscape.png", scale: "css" });
   await page.tap("#openMap");

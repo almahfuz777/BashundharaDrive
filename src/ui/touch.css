@@ -212,7 +212,7 @@
   }
   #overview {
     margin: 6px auto;
-    touch-action: manipulation;
+    touch-action: none;
   }
   dialog a {
     margin-top: 2px;
@@ -231,9 +231,6 @@
     }
     aside {
       top: calc(var(--top) + 108px);
-    }
-    #controls [data-key="Space"] {
-      right: 0;
     }
   }
   @media (orientation: landscape) and (max-height: 520px) {

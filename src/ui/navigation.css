@@ -68,6 +68,9 @@ dialog::backdrop {
   margin-right: auto;
 }
 #overview {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   display: block;
   width: 100%;
   height: auto;
@@ -106,5 +109,32 @@ dialog a {
   }
   button {
     padding: 8px;
+  }
+}
+
+.zoom {
+  display: flex;
+  gap: 3px;
+}
+.zoom button {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+}
+#fitMap {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 420px) {
+  .mapRow h2 {
+    font-size: 13px;
+    max-width: 95px;
+  }
+  .zoom button {
+    width: 38px;
+  }
+  .mapRow {
+    gap: 4px;
   }
 }

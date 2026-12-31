@@ -26,6 +26,26 @@ export async function checkNavigation(page) {
   await map.click();
   await map.click({ button: "right" });
   assert.equal(await page.locator("#remove").isDisabled(), true);
+  await page.click("#zoomIn");
+  const fit = page.locator("#fitMap");
+  assert.equal(await fit.innerText(), "2×");
+  const box = await map.boundingBox();
+  await page.mouse.move(box.x + 80, box.y + 90);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 160, box.y + 120, { steps: 4 });
+  await page.mouse.up();
+  assert.equal(await page.isDisabled("#remove"), true);
+  await page.mouse.wheel(0, -120);
+  await page.waitForFunction(
+    () => parseFloat(document.getElementById("fitMap").textContent) > 2,
+  );
+  await map.click();
+  assert.equal(await page.isEnabled("#remove"), true);
+  await fit.click();
+  assert.equal(await fit.innerText(), "1×");
+  await page.mouse.click(3, 3);
+  await map.waitFor({ state: "hidden" });
+  await page.keyboard.press("m");
   await page.keyboard.press("Escape");
   await map.waitFor({ state: "hidden" });
   console.log("Passed full map, pause and waypoint checks");
