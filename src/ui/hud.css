@@ -215,7 +215,7 @@ output {
   gap: 18px;
 }
 #loading .brand {
-  font-size: 42px;
+  font-size: clamp(19px, 5vw, 42px);
 }
 progress {
   width: 275px;

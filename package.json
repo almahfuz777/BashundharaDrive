@@ -1,5 +1,5 @@
 {
-  "name": "openworld",
+  "name": "bashundhara-drive",
   "version": "1.0.0",
   "scripts": {
     "test": "node scripts/map/prepare.mjs && node tests/physics-and-map.mjs",
