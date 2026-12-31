@@ -23,12 +23,19 @@
         </select></label
       >
       <section>
-        <canvas id="map" width="400" height="400"></canvas
-        ><strong id="block"></strong>
+        <button
+          id="openMap"
+          title="Map (M)"
+          aria-label="Open map"
+          aria-haspopup="dialog"
+        >
+          <canvas id="map" width="400" height="400"></canvas>
+          <strong id="block"></strong></button
+        ><span id="distance" hidden></span>
       </section>
       <footer>
         <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive
-        <kbd>Space</kbd> Handbrake <kbd>R</kbd> Reset
+        <kbd>Space</kbd> Handbrake <kbd>R</kbd> Reset <kbd>M</kbd> Map
       </footer>
       <aside>
         <div><em id="gear">N</em><b id="speed">0</b><span>KM/H</span></div>
@@ -42,6 +49,26 @@
       >
       <output hidden></output>
     </main>
+    <dialog aria-labelledby="mapTitle">
+      <div class="mapRow">
+        <h2 id="mapTitle"></h2>
+        <small>● You · North up</small><button id="closeMap">Close · M</button>
+      </div>
+      <canvas
+        id="overview"
+        aria-label="Street map. Click to place or move a waypoint."
+      ></canvas>
+      <div class="mapRow">
+        <span id="destination" role="status"></span
+        ><button id="remove">Remove waypoint</button>
+      </div>
+      <a
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        rel="noopener"
+        >© OpenStreetMap contributors</a
+      >
+    </dialog>
     <div id="loading">
       <div class="brand"><i></i>BASHUNDHARA<span>DRIVE</span></div>
       <progress max="4" value="1"></progress>

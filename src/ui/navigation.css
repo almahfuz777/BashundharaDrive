@@ -1,0 +1,110 @@
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #ffffff35;
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 14px;
+  pointer-events: auto;
+}
+button:hover:not(:disabled),
+button:focus-visible {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#openMap {
+  display: block;
+  padding: 0;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+#distance {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  padding: 6px 12px;
+  border-radius: 18px;
+  white-space: nowrap;
+  color: #ff9a80;
+}
+#distance::before {
+  content: "● ";
+  font-size: 12px;
+}
+dialog {
+  color: white;
+  background: #101f2b;
+  border: 1px solid #ffffff38;
+  border-radius: 18px;
+  padding: 18px;
+  width: min(94vw, 1360px, calc((100dvh - 220px) * 1.92 + 38px));
+  box-shadow: 0 24px 90px #0008;
+}
+dialog::backdrop {
+  background: #03101bd9;
+  backdrop-filter: blur(5px);
+}
+.mapRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.mapRow h2 {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 24px);
+}
+.mapRow small {
+  color: var(--lime);
+  margin-right: auto;
+}
+#overview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 14px auto;
+  cursor: crosshair;
+  background: #1d3544;
+  background-image:
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-radius: 9px;
+}
+#destination {
+  color: #ffab8f;
+}
+#remove:not(:disabled) {
+  background: #ff8965;
+  color: #142433;
+}
+dialog a {
+  position: static;
+  display: inline-block;
+  margin-top: 10px;
+  color: #bdcad0;
+}
+@media (max-width: 650px) {
+  .mapRow {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .mapRow small {
+    display: none;
+  }
+  dialog {
+    padding: 10px;
+  }
+  button {
+    padding: 8px;
+  }
+}

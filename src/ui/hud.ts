@@ -1,3 +1,4 @@
+import { navigation, miniScale } from "./navigation";
 import type { City } from "../world/types";
 export const byId = (id: string) => document.getElementById(id)!;
 export function hud(city: City) {
@@ -21,6 +22,7 @@ export function hud(city: City) {
     g.lineWidth = road.width + 1;
     g.stroke();
   }
+  const drawWaypoint = navigation(city, atlas);
   return (x: number, z: number, yaw: number, speed: number, hand: boolean) => {
     const km = Math.round(Math.abs(speed) * 3.6);
     byId("speed").textContent = String(km);
@@ -36,7 +38,7 @@ export function hud(city: City) {
     ctx.clearRect(0, 0, 400, 400);
     ctx.save();
     ctx.translate(200, 200);
-    ctx.scale(1.2 / scale, 1.2 / scale);
+    ctx.scale(miniScale / scale, miniScale / scale);
     ctx.drawImage(atlas, (city.left - x) * scale, (city.top - z) * scale);
     ctx.restore();
     ctx.fillStyle = "white";
@@ -57,6 +59,7 @@ export function hud(city: City) {
     ctx.fillStyle = "#ccff4a";
     ctx.fill();
     ctx.restore();
+    drawWaypoint(ctx, x, z);
     let dist = Infinity,
       label = "";
     for (const { p, name } of city.blocks) {

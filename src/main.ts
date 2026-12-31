@@ -42,6 +42,7 @@ async function start() {
   const { model, wheels, brake } = coupe();
   view.scene.add(model);
   const camera = chaseCamera(view.camera, drive.world, spawn.yaw);
+  const mapDialog = document.querySelector("dialog")!;
   const display = hud(city),
     keys = new Set<string>();
   progress(3, "Loading " + spawn.name + "…");
@@ -65,7 +66,7 @@ async function start() {
     stream.update(spawn.x, spawn.z, view.range).catch(fail);
   }
   window.addEventListener("keydown", (e) => {
-    if (e.target === quality) return;
+    if (mapDialog.open || e.target === quality || e.code === "KeyM") return;
     if (e.code === "Space") e.preventDefault();
     if (e.code === "KeyR" && !e.repeat) reset();
     keys.add(e.code);
@@ -77,6 +78,12 @@ async function start() {
     if (failed) return;
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
+    // Keep the clock current while the modal pauses physics and rendering.
+    if (mapDialog.open) {
+      keys.clear();
+      requestAnimationFrame(frame);
+      return;
+    }
     const p = drive.body.translation();
     if (now >= nextLoad) {
       stream.update(p.x, p.z, view.range).catch(fail);

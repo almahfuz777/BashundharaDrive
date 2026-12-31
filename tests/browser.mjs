@@ -1,3 +1,4 @@
+import { checkNavigation } from "./navigation.mjs";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import assert from "node:assert/strict";
@@ -25,6 +26,7 @@ try {
   await page.goto(url);
   await page.waitForSelector("#loading", { state: "hidden", timeout: 45000 });
   await page.waitForTimeout(700);
+  await checkNavigation(page);
   await page.screenshot({ path: ".cache/start.png" });
   console.log(await page.locator("main").innerText());
   assert.equal(await page.locator("main").getAttribute("data-wheels"), "4");
@@ -98,4 +100,3 @@ try {
   await browser.close();
   await server.close();
 }
-
