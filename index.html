@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenWorld • Free Drive</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-BZWhn-qK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kOU1YDf6.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <main>
+      <header>
+        <div class="brand"><i></i>OPEN<span>WORLD</span></div>
+        <div class="location"><b id="area"></b><small id="road"></small></div>
+      </header>
+      <label
+        >GRAPHICS
+        <select aria-label="Graphics quality">
+          <option>Auto</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select></label
+      >
+      <section>
+        <canvas id="map" width="400" height="400"></canvas
+        ><strong id="block"></strong>
+      </section>
+      <footer>
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive
+        <kbd>Space</kbd> Handbrake <kbd>R</kbd> Reset
+      </footer>
+      <aside>
+        <div><em id="gear">N</em><b id="speed">0</b><span>KM/H</span></div>
+        <div class="bar"><div id="meter"></div></div>
+      </aside>
+      <a
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        rel="noopener"
+        >© OpenStreetMap contributors</a
+      >
+      <output hidden></output>
+    </main>
+    <div id="loading">
+      <div class="brand"><i></i>OPEN<span>WORLD</span></div>
+      <progress max="4" value="1"></progress>
+      <p>Loading local map…</p>
+    </div>
+  </body>
+</html>
